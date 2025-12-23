@@ -13,7 +13,7 @@ known_encoding = face_recognition.face_encodings(known_image)[0]
 
 # Start webcam
 video_capture = cv2.VideoCapture(0)
-print("🔐 Starting Face Lock... Please look at the camera.")
+print(" Starting Face Lock... Please look at the camera.")
 time.sleep(2)
 
 ret, frame = video_capture.read()
@@ -24,25 +24,26 @@ rgb_small_frame = cv2.cvtColor(small_frame, cv2.COLOR_BGR2RGB)
 
 # Step 1: Detect faces
 face_locations = face_recognition.face_locations(rgb_small_frame)
-print(f"📸 Detected {len(face_locations)} face(s).")
+print(f" Detected {len(face_locations)} face(s).")
 
 # Step 2: Extract encodings
 face_encodings = face_recognition.face_encodings(rgb_small_frame, face_locations)
 
 if len(face_encodings) == 0:
-    print("⚠️ No face detected. Try again.")
+    print(" No face detected. Try again.")
 else:
     match_found = False
     for face_encoding in face_encodings:
         matches = face_recognition.compare_faces([known_encoding], face_encoding)
         if True in matches:
-            print(f"✅ Access Granted: {KNOWN_NAME}")
+            print(f" Access Granted: {KNOWN_NAME}")
             match_found = True
             break
 
     if not match_found:
-        print("❌ Access Denied: Unknown Face")
+        print(" Access Denied: Unknown Face")
 
 video_capture.release()
 cv2.destroyAllWindows()
-print("🔒 Face Lock Completed.")
+print(" Face Lock Completed.")
+
